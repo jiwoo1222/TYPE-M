@@ -2,7 +2,7 @@
     const { TRACKS, QUESTIONS, makeElement: el, makeButton: button } = TypeM;
     const landing = document.querySelector('#landing');
     const workspace = document.querySelector('#workspace');
-    const body = document.querySelector('#workspace-body');
+    const workspaceBody = document.querySelector('#workspace-body');
     const alert = document.querySelector('#workspace-alert');
     const status = document.querySelector('#workspace-status');
     let session = null;
@@ -26,7 +26,7 @@
         workspace.hidden = false;
         alert.hidden = true;
         status.textContent = '';
-        body.replaceChildren(el('h2', title));
+        workspaceBody.replaceChildren(el('h2', title));
         return body;
     }
     function home() {
@@ -218,7 +218,7 @@
                 const filter = button(`${title} (${results.filter(result => key === 'all' || result.track === key).length})`, () => {
                     historyFilter = key;
                     renderHistory();
-                    body.querySelector(`[data-filter="${key}"]`).focus();
+                    workspaceBody.querySelector(`[data-filter="${key}"]`).focus();
                 });
                 filter.dataset.filter = key;
                 filter.setAttribute('aria-pressed', String(historyFilter === key));
