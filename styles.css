@@ -141,7 +141,7 @@ nav{
 }
 
 .nav-menu a:hover{
-    color:#00458a;
+    color:var(--color-primary);
 }
 
 .login-btn{
