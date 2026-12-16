@@ -1,4 +1,4 @@
-const typeMData = {
+const ASSESSMENT_DATA = {
     TRACKS: {
         general: {
             title: '일반 전공 검사',
@@ -52,5 +52,5 @@ const typeMData = {
     },
 };
 
-if (typeof module === 'object') module.exports = typeMData;
-else globalThis.TypeM = typeMData;
+if (typeof module === "object") module.exports = ASSESSMENT_DATA;
+else globalThis.TypeM = ASSESSMENT_DATA;
