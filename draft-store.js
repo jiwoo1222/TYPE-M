@@ -1,8 +1,8 @@
-const typeMDraftData = typeof module === 'object' ? require('./assessment-data.js') : globalThis.TypeM;
+const draftDataSource = typeof module === 'object' ? require('./assessment-data.js') : globalThis.TypeM;
 const DRAFT_KEY = 'type-m:draft:v1';
 
 function validateDraft(value) {
-    const questions = typeMDraftData.QUESTIONS[value?.track];
+    const questions = draftDataSource.QUESTIONS[value?.track];
     if (!questions || value.version !== 1 || !Number.isInteger(value.index) || value.index < 0 || value.index >= questions.length || !value.answers || typeof value.answers !== 'object') throw new Error('이어 할 수 없는 검사 데이터입니다.');
     const answers = {};
     for (const question of questions) {
