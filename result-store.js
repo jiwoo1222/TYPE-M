@@ -65,6 +65,6 @@ function importResults(text, storage) {
     return imported.length;
 }
 
-const typeMStore = { RESULT_KEY, RESULT_LIMIT, validateResult, createResult, readResults, saveResult, deleteResult, exportResults, importResults };
-if (typeof module === 'object') module.exports = typeMStore;
-else Object.assign(globalThis.TypeM, typeMStore);
+const resultStoreExports = { RESULT_KEY, RESULT_LIMIT, validateResult, createResult, readResults, saveResult, deleteResult, exportResults, importResults };
+if (typeof module === 'object') module.exports = resultStoreExports;
+else Object.assign(globalThis.TypeM, resultStoreExports);
