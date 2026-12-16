@@ -1,7 +1,7 @@
 const storeDataSource = typeof module === 'object' ? require('./assessment-data.js') : globalThis.TypeM;
 const scoringModule = typeof module === 'object' ? require('./assessment.js') : globalThis.TypeM;
 const RESULT_KEY = 'type-m:results:v1';
-const RESULT_LIMIT = 50;
+const MAX_STORED_RESULTS = 50;
 
 function validateResult(value) {
     if (!value || value.version !== 1 || typeof value.id !== 'string' || !value.id || value.id.length > 128 || !Number.isSafeInteger(value.createdAt) || value.createdAt <= 0 || value.createdAt > 8640000000000000) {
@@ -38,7 +38,7 @@ function writeResults(results, storage) {
 function saveResult(result, storage) {
     const checked = validateResult(result);
     const previous = readResults(storage).filter(item => item.id !== checked.id);
-    if (previous.length >= RESULT_LIMIT) throw new Error('결과는 최대 50개까지 저장할 수 있어요. 이전 결과를 내보내거나 삭제해주세요.');
+    if (previous.length >= MAX_STORED_RESULTS) throw new Error('결과는 최대 50개까지 저장할 수 있어요. 이전 결과를 내보내거나 삭제해주세요.');
     writeResults([checked, ...previous], storage);
 }
 
@@ -60,11 +60,11 @@ function importResults(text, storage) {
     for (const result of imported) {
         if (!merged.has(result.id)) merged.set(result.id, result);
     }
-    if (merged.size > RESULT_LIMIT) throw new Error('합친 결과가 최대 50개를 넘어요. 이전 결과를 정리한 뒤 다시 시도해주세요.');
+    if (merged.size > MAX_STORED_RESULTS) throw new Error('합친 결과가 최대 50개를 넘어요. 이전 결과를 정리한 뒤 다시 시도해주세요.');
     writeResults([...merged.values()], storage);
     return imported.length;
 }
 
-const resultStoreExports = { RESULT_KEY, RESULT_LIMIT, validateResult, createResult, readResults, saveResult, deleteResult, exportResults, importResults };
+const resultStoreExports = { RESULT_KEY, MAX_STORED_RESULTS, validateResult, createResult, readResults, saveResult, deleteResult, exportResults, importResults };
 if (typeof module === 'object') module.exports = resultStoreExports;
 else Object.assign(globalThis.TypeM, resultStoreExports);
