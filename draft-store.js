@@ -39,6 +39,6 @@ function clearDraft(storage) {
     catch { throw new Error('임시 저장 데이터를 삭제하지 못했어요.'); }
 }
 
-const typeMDraft = { DRAFT_KEY, readDraft, saveDraft, clearDraft };
-if (typeof module === 'object') module.exports = typeMDraft;
-else Object.assign(globalThis.TypeM, typeMDraft);
+const draftStoreExports = { DRAFT_KEY, readDraft, saveDraft, clearDraft };
+if (typeof module === 'object') module.exports = draftStoreExports;
+else Object.assign(globalThis.TypeM, draftStoreExports);
