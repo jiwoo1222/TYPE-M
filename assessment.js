@@ -13,7 +13,8 @@ function scoreAssessment(trackId, answers) {
     }
     return track.fields.map(field => {
         const { sum, count } = totals[field.id];
-        return { ...field, score: Math.round((sum - count) / (count * 4) * 100) };
+        const normalizedScore = Math.round(((sum - count) / (count * 4)) * 100);
+        return { ...field, score: normalizedScore };
     }).sort((a, b) => b.score - a.score);
 }
 
