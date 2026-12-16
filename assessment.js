@@ -19,8 +19,8 @@ function scoreAssessment(trackId, answers) {
 }
 
 function summarizeAssessment(scores) {
-    const highest = scores[0].score;
-    const topScoringFields = scores.filter(field => field.score === highest);
+    const highestScore = scores[0].score;
+    const topScoringFields = scores.filter(field => field.score === highestScore);
     const names = topScoringFields.map(field => field.name).join(' · ');
     if (topScoringFields.length === scores.length) return `모든 분야의 흥미 점수가 같아요. 각 분야의 작은 과제를 체험하면서 비교해보세요.`;
     return `${names}${topScoringFields.length > 1 ? ' 분야가 공동으로' : ' 분야가'} 가장 높은 흥미 점수를 보였어요. 아래 과제를 시작점으로 활용해보세요.`;
