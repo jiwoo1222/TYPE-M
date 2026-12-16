@@ -5,10 +5,10 @@ function makeElement(tagName, textContent = '', className = '') {
     return element;
 }
 
-function makeButton(text, action, className = 'login-btn') {
-    const button = makeElement('button', text, className);
+function makeButton(label, onClick, className = 'login-btn') {
+    const button = makeElement('button', label, className);
     button.type = 'button';
-    button.addEventListener('click', action);
+    button.addEventListener("click", onClick);
     return button;
 }
 
