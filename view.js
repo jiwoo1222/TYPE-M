@@ -1,6 +1,6 @@
-function makeElement(tag, text = '', className = '') {
-    const element = document.createElement(tag);
-    element.textContent = text;
+function makeElement(tagName, textContent = '', className = '') {
+    const element = document.createElement(tagName);
+    element.textContent = textContent;
     if (className) element.className = className;
     return element;
 }
