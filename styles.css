@@ -352,7 +352,7 @@ nav{
     border:none;
     border-radius:16px;
 
-    background:#00458a;
+    background:var(--color-primary);
 
     color:white;
 
@@ -367,7 +367,7 @@ nav{
 .start-btn:hover{
     transform:translateY(-4px);
 
-    background:#0b5aa8;
+    background:var(--color-primary-hover);
 
     box-shadow:
         0 15px 25px rgba(0,69,138,0.2);
