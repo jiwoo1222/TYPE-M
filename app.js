@@ -1,4 +1,5 @@
 (() => {
+    const MSG_CONFIRM_NEW = '진행 중인 검사가 있어요. 새 검사로 바꿀까요?';
     const { TRACKS, QUESTIONS, makeElement: el, makeButton: button } = TypeM;
     const landing = document.querySelector('#landing');
     const workspace = document.querySelector('#workspace');
