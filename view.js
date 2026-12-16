@@ -21,7 +21,7 @@ function focusPanel(panel) {
 }
 
 const JSON_BLOB_TYPE = 'application/json;charset=utf-8';
-function downloadText(text, filename) {
+function downloadAsJSON(text, filename) {
     const url = URL.createObjectURL(new Blob([text], { type: JSON_BLOB_TYPE }));
     const link = makeElement('a');
     link.href = url;
@@ -32,4 +32,4 @@ function downloadText(text, filename) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-Object.assign(globalThis.TypeM, { makeElement, makeButton, focusPanel, downloadText });
+Object.assign(globalThis.TypeM, { makeElement, makeButton, focusPanel, downloadAsJSON });
