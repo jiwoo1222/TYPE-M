@@ -2,6 +2,7 @@
     const MSG_CONFIRM_NEW = '진행 중인 검사가 있어요. 새 검사로 바꿀까요?';
     const MSG_CONFIRM_DELETE_DRAFT = '임시 저장한 응답을 삭제할까요?';
     const MSG_CONFIRM_DELETE_RESULT = '이 검사 결과를 삭제할까요?';
+    const MSG_DEFAULT_ERROR = '처리하지 못했어요. 다시 시도해주세요.';
     const { TRACKS, QUESTIONS, makeElement: el, makeButton: button } = TypeM;
     const landing = document.querySelector('#landing');
     const workspace = document.querySelector('#workspace');
@@ -20,7 +21,7 @@
             if (!dialog.open) dialog.showModal();
             return;
         }
-        alertBanner.textContent = error.message || '처리하지 못했어요. 다시 시도해주세요.';
+        alertBanner.textContent = error.message || MSG_DEFAULT_ERROR;
         alertBanner.hidden = false;
     }
     async function attempt(action) { try { await action(); } catch (error) { report(error); } }
