@@ -4,7 +4,7 @@
     const workspace = document.querySelector('#workspace');
     const workspaceBody = document.querySelector('#workspace-body');
     const alertBanner = document.querySelector('#workspace-alert');
-    const status = document.querySelector('#workspace-status');
+    const statusBar = document.querySelector('#workspace-status');
     let session = null;
     let historyFilter = 'all';
     let draftSaved = false;
@@ -25,7 +25,7 @@
         landing.hidden = true;
         workspace.hidden = false;
         alertBanner.hidden = true;
-        status.textContent = '';
+        statusBar.textContent = '';
         workspaceBody.replaceChildren(el('h2', title));
         return body;
     }
@@ -68,7 +68,7 @@
         try {
             TypeM.saveDraft(session);
             draftSaved = true;
-            status.textContent = '응답을 이 기기에 임시 저장했습니다.';
+            statusBar.textContent = '응답을 이 기기에 임시 저장했습니다.';
         } catch (error) { draftSaved = false; report(error); }
     }
     function renderQuestion() {
@@ -150,7 +150,7 @@
         }
         const save = button('이 기기에 결과 저장', () => attempt(() => {
             TypeM.saveResult(result);
-            status.textContent = '이 기기에 결과를 저장했습니다.';
+            statusBar.textContent = '이 기기에 결과를 저장했습니다.';
             save.disabled = true;
             save.textContent = '저장 완료';
         }));
@@ -166,7 +166,7 @@
             ].join('\n');
             try {
                 await navigator.clipboard.writeText(text);
-                status.textContent = '결과 요약을 복사했습니다.';
+                statusBar.textContent = '결과 요약을 복사했습니다.';
             } catch {
                 let copy = panel.querySelector('.copy-summary');
                 if (!copy) {
@@ -178,7 +178,7 @@
                 copy.value = text;
                 copy.focus();
                 copy.select();
-                status.textContent = '자동 복사를 사용할 수 없어요. 선택된 결과를 직접 복사해주세요.';
+                statusBar.textContent = '자동 복사를 사용할 수 없어요. 선택된 결과를 직접 복사해주세요.';
             }
         })));
         panel.append(actions);
@@ -193,7 +193,7 @@
         panel.append(button('처음으로', home));
         panel.append(button('결과 백업 내보내기', () => attempt(() => {
             TypeM.downloadText(TypeM.exportResults(), 'type-m-results.json');
-            status.textContent = '결과 백업 파일을 내려받았습니다.';
+            statusBar.textContent = '결과 백업 파일을 내려받았습니다.';
         })));
         const upload = el('input');
         upload.type = 'file';
@@ -206,7 +206,7 @@
                 if (file.size > 1000000) throw new Error('1MB 이하의 결과 파일을 선택해주세요.');
                 TypeM.importResults(await file.text());
                 renderHistory();
-                status.textContent = '백업을 가져왔습니다. 기존 결과는 유지됩니다.';
+                statusBar.textContent = '백업을 가져왔습니다. 기존 결과는 유지됩니다.';
             } finally { upload.value = ''; }
         }));
         panel.append(upload, button('결과 백업 가져오기', () => upload.click()));
@@ -238,7 +238,7 @@
                     if (!window.confirm('이 검사 결과를 삭제할까요?')) return;
                     TypeM.deleteResult(result.id);
                     renderHistory();
-                    status.textContent = '결과를 삭제했습니다.';
+                    statusBar.textContent = '결과를 삭제했습니다.';
                 })));
                 card.append(actions);
                 panel.append(card);
