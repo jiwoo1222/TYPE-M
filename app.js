@@ -1,5 +1,6 @@
 (() => {
     const MSG_CONFIRM_NEW = '진행 중인 검사가 있어요. 새 검사로 바꿀까요?';
+    const MSG_CONFIRM_DELETE_DRAFT = '임시 저장한 응답을 삭제할까요?';
     const { TRACKS, QUESTIONS, makeElement: el, makeButton: button } = TypeM;
     const landing = document.querySelector('#landing');
     const workspace = document.querySelector('#workspace');
@@ -59,7 +60,7 @@
                     else refreshResume();
                 });
             }), button('임시 검사 삭제', () => attempt(() => {
-                if (!window.confirm('임시 저장한 응답을 삭제할까요?')) return;
+                if (!window.confirm(MSG_CONFIRM_DELETE_DRAFT)) return;
                 TypeM.clearDraft();
                 refreshResume();
             })));
