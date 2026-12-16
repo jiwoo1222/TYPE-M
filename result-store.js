@@ -1,4 +1,4 @@
-const typeMStoreData = typeof module === 'object' ? require('./assessment-data.js') : globalThis.TypeM;
+const storeDataSource = typeof module === 'object' ? require('./assessment-data.js') : globalThis.TypeM;
 const typeMStoreScoring = typeof module === 'object' ? require('./assessment.js') : globalThis.TypeM;
 const RESULT_KEY = 'type-m:results:v1';
 const RESULT_LIMIT = 50;
@@ -8,7 +8,7 @@ function validateResult(value) {
         throw new Error('결과 파일의 형식을 확인해주세요.');
     }
     typeMStoreScoring.scoreAssessment(value.track, value.answers);
-    const answers = Object.fromEntries(typeMStoreData.QUESTIONS[value.track].map(question => [question.id, value.answers[question.id]]));
+    const answers = Object.fromEntries(storeDataSource.QUESTIONS[value.track].map(question => [question.id, value.answers[question.id]]));
     return { version: 1, id: value.id, track: value.track, createdAt: value.createdAt, answers };
 }
 
