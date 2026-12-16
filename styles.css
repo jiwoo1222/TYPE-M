@@ -265,7 +265,7 @@ nav{
 
     border-radius:22px;
 
-    background:#00458a;
+    background:var(--color-primary);
 
     color:white;
     font-size:30px;
