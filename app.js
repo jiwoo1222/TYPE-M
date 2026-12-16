@@ -3,7 +3,7 @@
     const landing = document.querySelector('#landing');
     const workspace = document.querySelector('#workspace');
     const workspaceBody = document.querySelector('#workspace-body');
-    const alert = document.querySelector('#workspace-alert');
+    const alertBanner = document.querySelector('#workspace-alert');
     const status = document.querySelector('#workspace-status');
     let session = null;
     let historyFilter = 'all';
@@ -17,14 +17,14 @@
             if (!dialog.open) dialog.showModal();
             return;
         }
-        alert.textContent = error.message || '처리하지 못했어요. 다시 시도해주세요.';
-        alert.hidden = false;
+        alertBanner.textContent = error.message || '처리하지 못했어요. 다시 시도해주세요.';
+        alertBanner.hidden = false;
     }
     async function attempt(action) { try { await action(); } catch (error) { report(error); } }
     function showPanel(title) {
         landing.hidden = true;
         workspace.hidden = false;
-        alert.hidden = true;
+        alertBanner.hidden = true;
         status.textContent = '';
         workspaceBody.replaceChildren(el('h2', title));
         return body;
