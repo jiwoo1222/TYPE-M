@@ -20,8 +20,9 @@ function focusPanel(panel) {
     panel.scrollIntoView({ block: 'start' });
 }
 
+const JSON_BLOB_TYPE = 'application/json;charset=utf-8';
 function downloadText(text, filename) {
-    const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }));
+    const url = URL.createObjectURL(new Blob([text], { type: JSON_BLOB_TYPE }));
     const link = makeElement('a');
     link.href = url;
     link.download = filename;
