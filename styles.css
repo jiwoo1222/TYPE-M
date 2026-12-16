@@ -161,7 +161,7 @@ nav{
 }
 
 .login-btn:hover{
-    background:#00458a;
+    background:var(--color-primary);
     color:white;
 }
 
