@@ -1,8 +1,8 @@
-const typeMSource = typeof module === 'object' ? require('./assessment-data.js') : globalThis.TypeM;
+const assessmentSource = typeof module === 'object' ? require('./assessment-data.js') : globalThis.TypeM;
 
 function scoreAssessment(trackId, answers) {
-    const track = typeMSource.TRACKS[trackId];
-    const questions = typeMSource.QUESTIONS[trackId];
+    const track = assessmentSource.TRACKS[trackId];
+    const questions = assessmentSource.QUESTIONS[trackId];
     if (!track || !questions || !answers || typeof answers !== 'object') throw new Error('검사 종류와 응답을 확인해주세요.');
     const totals = Object.fromEntries(track.fields.map(field => [field.id, { sum: 0, count: 0 }]));
     for (const question of questions) {
