@@ -197,7 +197,7 @@ nav{
 
     line-height:1.05;
 
-    color:#00458a;
+    color:var(--color-primary);
 }
 
 .hero h2{
