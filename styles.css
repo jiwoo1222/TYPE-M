@@ -465,7 +465,7 @@ nav{
 .chat-btn:hover{
     transform:scale(1.08);
 
-    background:#0f5cae;
+    background:var(--color-primary-light);
 }
 
 @media(max-width:1200px){
