@@ -184,7 +184,7 @@ nav{
     background:#cfe7ff;
     border:1px solid #b6d8fb;
 
-    color:#00458a;
+    color:var(--color-primary);
     font-size:14px;
     font-weight:600;
 
@@ -286,7 +286,7 @@ nav{
 
     background:#cfe7ff;
 
-    color:#00458a;
+    color:var(--color-primary);
 
     font-size:13px;
     font-weight:600;
