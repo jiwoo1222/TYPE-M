@@ -449,7 +449,7 @@ nav{
 
     border-radius:50%;
 
-    background:#00458a;
+    background:var(--color-primary);
 
     color:white;
     font-size:32px;
