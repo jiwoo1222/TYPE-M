@@ -304,7 +304,7 @@ nav{
 
     margin-bottom:18px;
 
-    color:#00458a;
+    color:var(--color-primary);
 }
 
 .card-text{
